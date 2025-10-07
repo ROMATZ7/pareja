@@ -1,0 +1,160 @@
+:root{
+  --bg1:#0b1022; --bg2:#151735;
+  --card:#10162b; --cardEdge:#1e2a4a;
+  --accent:#00e6ff; --accent2:#7bffb3; --ok:#00ffa3; --warn:#ff6b6b;
+  --text:#eafaff;
+  --flip-ms: 650ms;
+}
+*{box-sizing: border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: "Poppins", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 900px at 10% -10%, #00d5ff18 0%, transparent 60%),
+    radial-gradient(1000px 800px at 100% 110%, #00ffaa14 0%, transparent 60%),
+    linear-gradient(160deg, var(--bg1), var(--bg2));
+}
+
+/* Layout */
+.container{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: clamp(16px, 4vw, 28px);
+  display: grid;
+  gap: clamp(16px, 2.6vw, 24px);
+}
+.topbar{ display:flex; align-items:center; justify-content:space-between; gap:16px }
+.title{
+  margin:0; font-size: clamp(22px, 4vw, 34px); font-weight: 800; letter-spacing:.3px;
+  text-shadow: 0 0 10px #00e6ff33, 0 0 22px #00e6ff22;
+}
+.spark{ filter: drop-shadow(0 0 8px #00e6ff77) }
+
+.hud{ display:flex; align-items:center; gap:12px; flex-wrap:wrap }
+.pill{
+  padding: 8px 12px; border-radius: 999px;
+  background: #00e6ff1a; border:1px solid #00e6ff55; color:#baf7ff
+}
+.btn{
+  --c: var(--accent2);
+  padding: 10px 16px; border-radius: 12px; border:1px solid color-mix(in hsl, var(--c), #ffffff 10%);
+  background: linear-gradient(180deg, color-mix(in hsl, var(--c), #000 70%), #083031);
+  color:#092220; font-weight:800; letter-spacing:.3px; cursor:pointer;
+  box-shadow: 0 10px 22px #00e6ff30, inset 0 0 26px #00e6ff3a;
+  transition: transform .12s ease, filter .2s ease;
+}
+.btn:hover{ filter: brightness(1.06) saturate(1.05) }
+.btn:active{ transform: translateY(1px) }
+
+.board-wrap{ display:grid; place-items:center; }
+.board{
+  --cols: 4;
+  display:grid;
+  grid-template-columns: repeat(var(--cols), min(120px, 20vw));
+  gap: clamp(10px, 2vw, 16px);
+  justify-content:center;
+  perspective: 1200px;
+}
+
+/* Carta */
+.card{
+  width: min(120px, 20vw);
+  aspect-ratio: 3/4;
+  position: relative;
+  transform-style: preserve-3d;
+  cursor: pointer;
+  border-radius: 14px;
+  box-shadow: 0 12px 22px #0007, 0 0 0 1px #00e6ff11 inset, 0 0 20px #00e6ff11 inset;
+  transition: transform .2s ease;
+  background: var(--card);
+  will-change: transform;
+}
+
+/* NUEVO: wrapper que recorta (evita “corte” al girar) */
+.card .clip{
+  position:absolute; inset:0;
+  border-radius: 14px;
+  overflow: hidden;           /* recorte aquí, no en el nodo que rota */
+  pointer-events: none;       /* no bloquea clicks */
+}
+
+.card:active{ transform: scale(.98) }
+.card.is-matched{ cursor: default; box-shadow: 0 0 0 2px #00ffa355, 0 8px 18px #00ffa330 }
+
+/* El que gira NO tiene overflow: hidden */
+.card-inner{
+  position:absolute; inset:0;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transition: transform var(--flip-ms) cubic-bezier(.2,.8,.2,1);
+  will-change: transform;
+  transform-origin: center center;
+}
+.card.is-flipped .card-inner{ transform: rotateY(180deg); }
+
+.face{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden; /* iOS/Safari */
+  border-radius: 14px;
+  transform: translateZ(0.1px); /* asegura pintado en 3D */
+  contain: paint;
+}
+.front{
+  background: linear-gradient(145deg, #0d1632, #0b1128);
+  border: 1px solid var(--cardEdge);
+}
+.front::after{
+  content:""; position:absolute; inset:-1px;
+  background: radial-gradient(70% 60% at 50% 10%, #00e6ff22, transparent 45%),
+              linear-gradient(180deg, #00e6ff11, transparent);
+  pointer-events:none;
+}
+
+/* ——— Emojis visibles, sin recorte ——— */
+.back{
+  transform: rotateY(180deg) translateZ(0.1px);
+  background: linear-gradient(180deg, #06182a, #04202e);
+  border: 1px solid #0d2d43;
+  padding: 6%;                 /* margen para que no “toque” bordes */
+  font-size: clamp(48px, 8vw, 64px);
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 0 10px #ffffff33;
+  font-family: "Noto Color Emoji", "Apple Color Emoji", "Segoe UI Emoji",
+               "Twemoji Mozilla", "EmojiOne Color", "Poppins", sans-serif;
+}
+
+.mismatch{
+  animation: blink .45s linear 2;
+  box-shadow: 0 0 0 2px var(--warn), 0 0 18px #ff6b6b66;
+}
+@keyframes blink{
+  0%,100%{ filter: none }
+  50%{ filter: brightness(1.2) saturate(1.2) }
+}
+
+.footnote{ opacity:.8; text-align:center; font-size:.95rem }
+
+/* Modal victoria */
+.modal{
+  position: fixed; inset:0; display:none; place-items:center; padding: 20px;
+  background: #000a; z-index: 10;
+}
+.modal.show{ display:grid }
+.modal-card{
+  width:min(560px, 92vw);
+  background:#0b132aee; color: var(--text);
+  border: 1px solid #00e6ff44; border-radius: 18px;
+  box-shadow: 0 30px 60px #000d, inset 0 0 24px #00e6ff1f;
+  padding: 20px 18px 16px; position:relative;
+}
+.modal-card h2{ margin: 0 0 8px; font-size: clamp(20px, 3.4vw, 28px) }
+.modal-card p{ margin:.3rem 0 1rem; line-height:1.6 }
+.modal-card .actions{ display:flex; justify-content:flex-end }
+.close{
+  position:absolute; top:10px; right:10px; width:40px; height:40px; border-radius:12px;
+  border:1px solid #fff3; background:#fff1; color:#fff; cursor:pointer;
+}

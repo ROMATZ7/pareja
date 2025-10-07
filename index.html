@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    <link rel="stylesheet" href="./style.css">
+
+  </head>
+    
+  <body>
+  <!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎉 Memori de Cumple</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <h1 class="title">Memori de Cumpleaños <span class="spark">✨</span></h1>
+      <div class="hud">
+        <div class="pill"><strong>Movimientos:</strong> <span id="moves">0</span></div>
+        <button id="restart" class="btn">Reiniciar</button>
+      </div>
+    </header>
+
+    <section class="board-wrap">
+      <div id="board" class="board" aria-label="Tablero de memorama"></div>
+    </section>
+
+    <footer class="footnote">
+      Regla especial: si fallas, <em>¡las dos cartas intercambian su posición!</em> 😉
+    </footer>
+  </main>
+
+  <!-- Modal de victoria -->
+  <div id="winModal" class="modal" aria-modal="true" role="dialog" aria-labelledby="winTitle" aria-describedby="winMsg">
+    <div class="modal-card">
+      <h2 id="winTitle">¡Completado! 🎉</h2>
+      <p id="winMsg">LA PALABRA SECRETA ES " HAYAS"</p>
+      <div class="actions">
+        <button id="playAgain" class="btn">Jugar de nuevo</button>
+      </div>
+      <button id="closeModal" class="close" aria-label="Cerrar">✕</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+    <script  src="./script.js"></script>
+
+  </body>
+  
+</html>
